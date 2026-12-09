@@ -1,0 +1,6 @@
+{
+  "name": "8051 LabSim",
+  "description": "Interactive 8051 microcontroller assembly editor, live CPU simulator, virtual peripherals, and syllabus lab experiments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

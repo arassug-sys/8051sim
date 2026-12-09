@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Experiments &amp; Projects — 8051 LabSim</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5ec50f8a6b130398===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00408B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0057B8',
+        'light-on-primary-container': '#BFD2FF',
+        'light-secondary': '#4B5E85',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BED2FE',
+        'light-on-secondary-container': '#475A80',
+        'light-tertiary': '#752B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9B3C00',
+        'light-on-tertiary-container': '#FFC5AC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D9D9E2',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FC',
+        'light-surface-container': '#EDEDF6',
+        'light-surface-container-high': '#E7E7F0',
+        'light-surface-container-highest': '#E1E2EB',
+        'light-on-surface': '#191C22',
+        'light-surface-variant': '#DEE2F1',
+        'light-on-surface-variant': '#424752',
+        'light-outline': '#727784',
+        'light-outline-variant': '#C2C6D4',
+        'light-inverse-surface': '#2E3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#ADC7FF',
+        'dark-primary': '#ADC7FF',
+        'dark-on-primary': '#002E68',
+        'dark-primary-container': '#0057B8',
+        'dark-on-primary-container': '#BFD2FF',
+        'dark-secondary': '#B3C7F3',
+        'dark-on-secondary': '#1C3054',
+        'dark-secondary-container': '#36496E',
+        'dark-on-secondary-container': '#A5B8E4',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571E00',
+        'dark-tertiary-container': '#9B3C00',
+        'dark-on-tertiary-container': '#FFC5AC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2EB',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#373940',
+        'dark-surface-container-lowest': '#0C0E14',
+        'dark-surface-container-low': '#191C22',
+        'dark-surface-container': '#1D2026',
+        'dark-surface-container-high': '#272A30',
+        'dark-surface-container-highest': '#32353B',
+        'dark-on-surface': '#E1E2EB',
+        'dark-surface-variant': '#424752',
+        'dark-on-surface-variant': '#C2C6D4',
+        'dark-outline': '#8C909E',
+        'dark-outline-variant': '#424752',
+        'dark-inverse-surface': '#E1E2EB',
+        'dark-inverse-on-surface': '#2E3037',
+        'dark-inverse-primary': '#0D5BBC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen bg-light-surface flex flex-col pb-20">
+    <!-- Top App Bar (Shared Shell) -->
+    <header class="h-14 px-page-margin bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">8051</span>
+        <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Lab Experiments</h1>
+      </div>
+      <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11.0592 MHz</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Category Filter Chips -->
+      <section aria-label="Filter experiments" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <!-- COMPONENT: chip-filter-selected -->
+        <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" data-filter="all" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary">
+          <span class="font-body text-label-md" data-design-text-token="label-md">All (12)</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-filter="arithmetic" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+          <span class="font-body text-label-md" data-design-text-token="label-md">Arithmetic</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-filter="timers" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+          <span class="font-body text-label-md" data-design-text-token="label-md">Timers</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-filter="interfacing" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+          <span class="font-body text-label-md" data-design-text-token="label-md">Unit 5 Interfacing</span>
+        </button>
+      </section>
+
+      <!-- Syllabus Experiments List -->
+      <section class="flex flex-col gap-gutter-md" id="lab-list">
+        <!-- Ex.No.1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="arithmetic" class="lab-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Ex.No.1 — 16-Bit Addition</h2>
+            <span class="font-body text-label-sm text-light-primary shrink-0" data-design-text-token="label-sm">Arithmetic</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Add two 16-bit numbers with carry propagation using ADD and ADDC.</p>
+          <footer class="flex items-center justify-end pt-gutter-xs border-t border-light-outline-variant">
+            <a href="../live-simulator/LiveSimulator.html" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-label-md" data-design-text-token="label-md">Load Lab</a>
+          </footer>
+        </article>
+
+        <!-- Ex.No.2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="arithmetic" class="lab-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Ex.No.2 — 16-Bit Subtraction</h2>
+            <span class="font-body text-label-sm text-light-primary shrink-0" data-design-text-token="label-sm">Arithmetic</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Subtract two 16-bit operands using SUBB with borrow flag handling.</p>
+          <footer class="flex items-center justify-end pt-gutter-xs border-t border-light-outline-variant">
+            <a href="../live-simulator/LiveSimulator.html" class="px-gutter-md py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-md" data-design-text-token="label-md">Load Lab</a>
+          </footer>
+        </article>
+
+        <!-- Ex.No.3 & 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="arithmetic" class="lab-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Ex.No.3 &amp; 4 — 8-Bit MUL &amp; DIV</h2>
+            <span class="font-body text-label-sm text-light-primary shrink-0" data-design-text-token="label-sm">Arithmetic</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Multiply and divide unsigned bytes using A and B registers.</p>
+          <footer class="flex items-center justify-end pt-gutter-xs border-t border-light-outline-variant">
+            <a href="../live-simulator/LiveSimulator.html" class="px-gutter-md py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-md" data-design-text-token="label-md">Load Lab</a>
+          </footer>
+        </article>
+
+        <!-- Ex.No.5 & 6 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="timers" class="lab-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Ex.No.5 &amp; 6 — Delay &amp; Timer/Counter</h2>
+            <span class="font-body text-label-sm text-light-tertiary" data-design-text-token="label-sm">Timers</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Generate precise 10 ms delays using DJNZ loops and Timer 0 Mode 1.</p>
+          <footer class="flex items-center justify-end pt-gutter-xs border-t border-light-outline-variant">
+            <a href="../live-simulator/LiveSimulator.html" class="px-gutter-md py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-md" data-design-text-token="label-md">Load Lab</a>
+          </footer>
+        </article>
+
+        <!-- Ex.No.7 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="interfacing" class="lab-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Ex.No.7 — 4x4 Keypad Interfacing</h2>
+            <span class="font-body text-label-sm text-light-primary shrink-0" data-design-text-token="label-sm">Unit 5</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Scan matrix rows and columns on Port P0 to decode key presses.</p>
+          <footer class="flex items-center justify-end pt-gutter-xs border-t border-light-outline-variant">
+            <a href="../virtual-peripherals/VirtualPeripherals.html" class="px-gutter-md py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-md" data-design-text-token="label-md">Open Module</a>
+          </footer>
+        </article>
+
+        <!-- Ex.No.8 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="interfacing" class="lab-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Ex.No.8 — Seven Segment LED Display</h2>
+            <span class="font-body text-label-sm text-light-primary shrink-0" data-design-text-token="label-sm">Unit 5</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Drive a 7-segment LED display from a DPTR lookup table on Port P2.</p>
+          <footer class="flex items-center justify-end pt-gutter-xs border-t border-light-outline-variant">
+            <a href="../virtual-peripherals/VirtualPeripherals.html" class="px-gutter-md py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-md" data-design-text-token="label-md">Open Module</a>
+          </footer>
+        </article>
+
+        <!-- Ex.No.9 & 10 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="interfacing" class="lab-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Ex.No.9 &amp; 10 — Stepper &amp; DC Motor</h2>
+            <span class="font-body text-label-sm text-light-primary shrink-0" data-design-text-token="label-sm">Unit 5</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Full-step coil excitation sequence and DC motor direction control.</p>
+          <footer class="flex items-center justify-end pt-gutter-xs border-t border-light-outline-variant">
+            <a href="../virtual-peripherals/VirtualPeripherals.html" class="px-gutter-md py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-md" data-design-text-token="label-md">Open Module</a>
+          </footer>
+        </article>
+
+        <!-- Ex.No.11 & 12 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="interfacing" class="lab-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Ex.No.11 &amp; 12 — ADC &amp; PWM Waveform</h2>
+            <span class="font-body text-label-sm text-light-primary shrink-0" data-design-text-token="label-sm">Unit 5</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sample analog voltage via ADC0804 and generate variable duty-cycle PWM.</p>
+          <footer class="flex items-center justify-end pt-gutter-xs border-t border-light-outline-variant">
+            <a href="../live-simulator/LiveSimulator.html" class="px-gutter-md py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-md" data-design-text-token="label-md">Load Lab</a>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Shared Shell) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 h-16 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4 z-30">
+      <a href="../live-simulator/LiveSimulator.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_circle</span>
+        </span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Simulator</span>
+      </a>
+      <a href="../code-editor/CodeEditor.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">code</span>
+        </span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Editor</span>
+      </a>
+      <a href="../virtual-peripherals/VirtualPeripherals.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">developer_board</span>
+        </span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Peripherals</span>
+      </a>
+      <a href="../lab-experiments/LabExperiments.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">science</span>
+        </span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Labs</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.lab-card');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const filter = chip.dataset.filter;
+          chips.forEach(c => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary'
+              : 'filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant';
+          });
+          cards.forEach(card => {
+            if (filter === 'all' || card.dataset.cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

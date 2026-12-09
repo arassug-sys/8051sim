@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assembly Code Editor — 8051 LabSim</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5ec50f8a6b130398===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00408B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0057B8',
+        'light-on-primary-container': '#BFD2FF',
+        'light-secondary': '#4B5E85',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BED2FE',
+        'light-on-secondary-container': '#475A80',
+        'light-tertiary': '#752B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9B3C00',
+        'light-on-tertiary-container': '#FFC5AC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D9D9E2',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FC',
+        'light-surface-container': '#EDEDF6',
+        'light-surface-container-high': '#E7E7F0',
+        'light-surface-container-highest': '#E1E2EB',
+        'light-on-surface': '#191C22',
+        'light-surface-variant': '#DEE2F1',
+        'light-on-surface-variant': '#424752',
+        'light-outline': '#727784',
+        'light-outline-variant': '#C2C6D4',
+        'light-inverse-surface': '#2E3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#ADC7FF',
+        'dark-primary': '#ADC7FF',
+        'dark-on-primary': '#002E68',
+        'dark-primary-container': '#0057B8',
+        'dark-on-primary-container': '#BFD2FF',
+        'dark-secondary': '#B3C7F3',
+        'dark-on-secondary': '#1C3054',
+        'dark-secondary-container': '#36496E',
+        'dark-on-secondary-container': '#A5B8E4',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571E00',
+        'dark-tertiary-container': '#9B3C00',
+        'dark-on-tertiary-container': '#FFC5AC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2EB',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#373940',
+        'dark-surface-container-lowest': '#0C0E14',
+        'dark-surface-container-low': '#191C22',
+        'dark-surface-container': '#1D2026',
+        'dark-surface-container-high': '#272A30',
+        'dark-surface-container-highest': '#32353B',
+        'dark-on-surface': '#E1E2EB',
+        'dark-surface-variant': '#424752',
+        'dark-on-surface-variant': '#C2C6D4',
+        'dark-outline': '#8C909E',
+        'dark-outline-variant': '#424752',
+        'dark-inverse-surface': '#E1E2EB',
+        'dark-inverse-on-surface': '#2E3037',
+        'dark-inverse-primary': '#0D5BBC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen bg-light-surface flex flex-col pb-20">
+    <!-- Top App Bar (Shared Shell) -->
+    <header class="h-14 px-page-margin bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">8051</span>
+        <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Assembly Editor</h1>
+      </div>
+      <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11.0592 MHz</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+      <!-- File Bar & Assemble CTA -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span id="program-filename" class="font-mono text-mono-md text-light-on-surface truncate" data-design-text-token="mono-md">ex01_16bit_add.asm</span>
+            <!-- COMPONENT: chip-with-icon -->
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" id="assemble-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">0 Errors</span>
+            </span>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="btn-assemble" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="font-body text-label-md" data-design-text-token="label-md">Assemble</span>
+          </button>
+        </div>
+
+        <!-- Program File Actions: New / Save / Delete -->
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-new-prog" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">note_add</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">New</span>
+          </button>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-save-prog" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">save</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">Save</span>
+          </button>
+
+          <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" id="btn-delete-prog" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-error-container text-light-on-error-container border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">Delete</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Quick Opcode Insert Strip -->
+      <section aria-label="Quick opcode insert" class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="opcode-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high">
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">MOV</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="opcode-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high">
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">ADD</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="opcode-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high">
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">ADDC</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="opcode-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high">
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">SUBB</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="opcode-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high">
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">DJNZ</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="opcode-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high">
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">SETB</span>
+        </button>
+      </section>
+
+      <!-- Code Editor Surface -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="grid grid-cols-[40px_1fr] font-mono text-mono-sm tabular-nums">
+          <!-- Line Numbers -->
+          <div class="bg-light-surface-container-low border-r border-light-outline-variant py-gutter-md px-gutter-xs text-right text-light-on-surface-variant flex flex-col gap-gutter-xs select-none">
+            <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span>
+          </div>
+          <!-- Syntax-Colored Assembly -->
+          <div id="code-lines" contenteditable="true" aria-label="8051 assembly source code" class="py-gutter-md px-gutter-md flex flex-col gap-gutter-xs overflow-x-auto whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <div><span class="text-light-tertiary font-semibold">; Ex.No.1: 16-Bit Addition</span></div>
+            <div><span class="text-light-primary font-semibold">ORG</span> <span>0000H</span></div>
+            <div><span class="text-light-primary font-semibold">MOV</span> <span>A, #3CH</span> <span class="text-light-on-surface-variant">; Low byte 1</span></div>
+            <div><span class="text-light-primary font-semibold">ADD</span> <span>A, #45H</span> <span class="text-light-on-surface-variant">; Add low byte 2</span></div>
+            <div><span class="text-light-primary font-semibold">MOV</span> <span>R0, A</span> <span class="text-light-on-surface-variant">; Store LSB in R0</span></div>
+            <div><span class="text-light-primary font-semibold">MOV</span> <span>A, #12H</span> <span class="text-light-on-surface-variant">; High byte 1</span></div>
+            <div><span class="text-light-primary font-semibold">ADDC</span> <span>A, #2EH</span> <span class="text-light-on-surface-variant">; Add with carry</span></div>
+            <div><span class="text-light-primary font-semibold">MOV</span> <span>R1, A</span> <span class="text-light-on-surface-variant">; Store MSB in R1</span></div>
+            <div><span class="text-light-primary font-semibold">MOV</span> <span>P1, R0</span> <span class="text-light-on-surface-variant">; Output LSB to P1</span></div>
+            <div><span class="text-light-primary font-semibold">SJMP</span> <span>$</span> <span class="text-light-on-surface-variant">; Halt loop</span></div>
+            <div><span class="text-light-primary font-semibold">END</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Assembler Output & Hex Listing -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between">
+          <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Assembler Output</h3>
+          <span id="byte-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">13 Bytes</span>
+        </header>
+        <p id="assembler-log" class="font-body text-body-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded-sm" data-design-text-token="body-sm">
+          Build succeeded (0 errors, 0 warnings). Ready for simulator.
+        </p>
+        <div id="hex-listing" class="font-mono text-mono-sm text-light-on-surface bg-light-surface-container-low p-gutter-sm rounded-sm tabular-nums">
+          0000H: 74 3C 24 45 F8 74 12 34 2E F9 88 90 80 FE
+        </div>
+      </article>
+    </main>
+
+    <!-- Bottom Navigation Bar (Shared Shell) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 h-16 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4 z-30">
+      <a href="../live-simulator/LiveSimulator.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_circle</span>
+        </span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Simulator</span>
+      </a>
+      <a href="../code-editor/CodeEditor.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">code</span>
+        </span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Editor</span>
+      </a>
+      <a href="../virtual-peripherals/VirtualPeripherals.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">developer_board</span>
+        </span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Peripherals</span>
+      </a>
+      <a href="../lab-experiments/LabExperiments.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">science</span>
+        </span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Labs</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const log = document.getElementById('assembler-log');
+      const filename = document.getElementById('program-filename');
+      const codeLines = document.getElementById('code-lines');
+      const byteCount = document.getElementById('byte-count');
+      const hexListing = document.getElementById('hex-listing');
+      let newCount = 1;
+
+      document.getElementById('btn-assemble').addEventListener('click', () => {
+        log.textContent = 'Assembled ' + filename.textContent + ' — ' + byteCount.textContent + ' written to ROM 0000H.';
+      });
+
+      document.getElementById('btn-new-prog').addEventListener('click', () => {
+        filename.textContent = 'untitled_' + newCount + '.asm';
+        newCount += 1;
+        codeLines.innerHTML =
+          '<div><span class="text-light-tertiary font-semibold">; New 8051 Program</span></div>' +
+          '<div><span class="text-light-primary font-semibold">ORG</span> <span>0000H</span></div>' +
+          '<div><span class="text-light-primary font-semibold">MOV</span> <span>A, #00H</span></div>' +
+          '<div><span class="text-light-primary font-semibold">SJMP</span> <span>$</span></div>' +
+          '<div><span class="text-light-primary font-semibold">END</span></div>';
+        byteCount.textContent = '4 Bytes';
+        hexListing.textContent = '0000H: 74 00 80 FE';
+        log.textContent = 'Created ' + filename.textContent + '. Ready to edit.';
+      });
+
+      document.getElementById('btn-save-prog').addEventListener('click', () => {
+        log.textContent = 'Saved ' + filename.textContent + ' to Lab Projects.';
+      });
+
+      document.getElementById('btn-delete-prog').addEventListener('click', () => {
+        const deletedName = filename.textContent;
+        filename.textContent = 'untitled.asm';
+        codeLines.innerHTML =
+          '<div><span class="text-light-tertiary font-semibold">; Empty workspace</span></div>' +
+          '<div><span class="text-light-primary font-semibold">ORG</span> <span>0000H</span></div>' +
+          '<div><span class="text-light-primary font-semibold">END</span></div>';
+        byteCount.textContent = '0 Bytes';
+        hexListing.textContent = '0000H: —';
+        log.textContent = 'Deleted ' + deletedName + '.';
+      });
+    })();
+  </script>
+
+
+</body></html>

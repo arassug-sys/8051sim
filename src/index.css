@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+
+  --color-light-primary: #00408B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0057B8;
+  --color-light-on-primary-container: #BFD2FF;
+  --color-light-secondary: #4B5E85;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #BED2FE;
+  --color-light-on-secondary-container: #475A80;
+  --color-light-tertiary: #752B00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #9B3C00;
+  --color-light-on-tertiary-container: #FFC5AC;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F9F9FF;
+  --color-light-on-background: #191C22;
+  --color-light-surface: #F9F9FF;
+  --color-light-surface-dim: #D9D9E2;
+  --color-light-surface-bright: #F9F9FF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F3FC;
+  --color-light-surface-container: #EDEDF6;
+  --color-light-surface-container-high: #E7E7F0;
+  --color-light-surface-container-highest: #E1E2EB;
+  --color-light-on-surface: #191C22;
+  --color-light-surface-variant: #DEE2F1;
+  --color-light-on-surface-variant: #424752;
+  --color-light-outline: #727784;
+  --color-light-outline-variant: #C2C6D4;
+  --color-light-inverse-surface: #2E3037;
+  --color-light-inverse-on-surface: #EFF0F9;
+  --color-light-inverse-primary: #ADC7FF;
+
+  --font-headline: "Red Hat Text", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
