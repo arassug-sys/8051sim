@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#00408B" />
+  <!-- IC Package -->
+  <rect x="136" y="136" width="240" height="240" rx="24" fill="#FFFFFF" />
+  <rect x="156" y="156" width="200" height="200" rx="14" fill="#00408B" />
+  <!-- IC Pins Top & Bottom -->
+  <g fill="#BED2FE">
+    <rect x="176" y="96" width="20" height="40" rx="4" />
+    <rect x="222" y="96" width="20" height="40" rx="4" />
+    <rect x="268" y="96" width="20" height="40" rx="4" />
+    <rect x="314" y="96" width="20" height="40" rx="4" />
+    <rect x="176" y="376" width="20" height="40" rx="4" />
+    <rect x="222" y="376" width="20" height="40" rx="4" />
+    <rect x="268" y="376" width="20" height="40" rx="4" />
+    <rect x="314" y="376" width="20" height="40" rx="4" />
+    <!-- IC Pins Left & Right -->
+    <rect x="96" y="176" width="40" height="20" rx="4" />
+    <rect x="96" y="222" width="40" height="20" rx="4" />
+    <rect x="96" y="268" width="40" height="20" rx="4" />
+    <rect x="96" y="314" width="40" height="20" rx="4" />
+    <rect x="376" y="176" width="40" height="20" rx="4" />
+    <rect x="376" y="222" width="40" height="20" rx="4" />
+    <rect x="376" y="268" width="40" height="20" rx="4" />
+    <rect x="376" y="314" width="40" height="20" rx="4" />
+  </g>
+  <text x="256" y="274" text-anchor="middle" font-family="monospace" font-weight="700" font-size="68" fill="#FFFFFF">8051</text>
+</svg>

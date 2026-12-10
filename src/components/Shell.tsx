@@ -1,4 +1,6 @@
 import React from 'react';
+import { OfflineIndicator } from './OfflineIndicator';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type AppRoute = 'simulator' | 'editor' | 'peripherals' | 'labs';
 
@@ -61,15 +63,18 @@ export const Shell: React.FC<ShellProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: Crystal Clock Indicator */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant shrink-0">
-            <span
-              className={`w-2 h-2 rounded-full bg-success ${isRunning ? 'animate-pulse' : ''}`}
-              aria-hidden="true"
-            />
-            <span className="font-mono text-[12px] leading-4 font-medium text-light-on-surface-variant tabular-nums whitespace-nowrap">
-              11.0592 MHz
-            </span>
+          {/* Zone 3: Install App + Crystal Clock Indicator */}
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton />
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant shrink-0">
+              <span
+                className={`w-2 h-2 rounded-full bg-success ${isRunning ? 'animate-pulse' : ''}`}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-[12px] leading-4 font-medium text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                11.0592 MHz
+              </span>
+            </div>
           </div>
         </div>
       </header>
@@ -78,6 +83,8 @@ export const Shell: React.FC<ShellProps> = ({
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 md:px-6 py-4 md:py-6">
         {children}
       </main>
+
+      <OfflineIndicator />
 
       {/* Bottom Navigation Bar (Mobile Shell) */}
       <nav
