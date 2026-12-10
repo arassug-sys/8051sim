@@ -12,14 +12,17 @@ interface LabsViewProps {
   activeLabId: string;
   currentFilename: string;
   savedPrograms: SavedProgram[];
+  isSignedIn: boolean;
+  userName?: string | null;
+  onSignIn: () => void;
   onLoadLab: (lab: LabExperiment) => void;
   onEditLab: (lab: LabExperiment) => void;
   onLoadSavedProgram: (prog: SavedProgram) => void;
   onRunSavedProgram: (prog: SavedProgram) => void;
-  onDeleteSavedProgram: (id: string) => void;
+  onDeleteSavedProgram: (id: string) => Promise<void> | void;
   onNewProgram: () => void;
-  onSaveCurrentProgram: (customFilename?: string) => string;
-  onDeleteCurrentProgram: () => string;
+  onSaveCurrentProgram: (customFilename?: string) => Promise<string> | string;
+  onDeleteCurrentProgram: () => Promise<string> | string;
 }
 
 type FilterKey = 'all' | LabCategory | 'saved';
@@ -28,6 +31,9 @@ export const LabsView: React.FC<LabsViewProps> = ({
   activeLabId,
   currentFilename,
   savedPrograms,
+  isSignedIn,
+  userName,
+  onSignIn,
   onLoadLab,
   onEditLab,
   onLoadSavedProgram,
@@ -60,17 +66,25 @@ export const LabsView: React.FC<LabsViewProps> = ({
     setShowSaveBar((v) => !v);
   };
 
-  const handleConfirmSave = (e: React.FormEvent) => {
+  const handleConfirmSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = onSaveCurrentProgram(saveAsName);
-    setStatusMsg(msg);
-    setShowSaveBar(false);
-    setFilter('saved');
+    try {
+      const msg = await onSaveCurrentProgram(saveAsName);
+      setStatusMsg(msg);
+      setShowSaveBar(false);
+      setFilter('saved');
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Failed to save program.');
+    }
   };
 
-  const handleDeleteClick = () => {
-    const msg = onDeleteCurrentProgram();
-    setStatusMsg(msg);
+  const handleDeleteClick = async () => {
+    try {
+      const msg = await onDeleteCurrentProgram();
+      setStatusMsg(msg);
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Failed to delete program.');
+    }
   };
 
   return (
@@ -80,11 +94,20 @@ export const LabsView: React.FC<LabsViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
             <span className="font-body text-[11px] font-semibold tracking-[0.3px] text-light-primary uppercase block">
-              CURRENT WORKSPACE
+              {isSignedIn ? `CLOUD WORKSPACE • ${userName || 'SIGNED IN'}` : 'LOCAL WORKSPACE'}
             </span>
             <span className="font-mono text-[13px] font-semibold text-light-on-surface truncate block">
               {currentFilename}
             </span>
+            {!isSignedIn && (
+              <button
+                type="button"
+                onClick={onSignIn}
+                className="mt-1 font-body text-[12px] font-semibold text-light-primary hover:underline"
+              >
+                Sign in with Google to sync saved projects to Firebase
+              </button>
+            )}
           </div>
 
           <div className="grid grid-cols-3 gap-1.5 w-full sm:w-auto">

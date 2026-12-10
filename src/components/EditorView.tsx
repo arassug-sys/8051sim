@@ -9,8 +9,8 @@ interface EditorViewProps {
   onSourceChange: (src: string) => void;
   onAssemble: () => void;
   onNewProgram: () => void;
-  onSaveProgram: () => string;
-  onDeleteProgram: () => string;
+  onSaveProgram: () => Promise<string> | string;
+  onDeleteProgram: () => Promise<string> | string;
   onOpenSimulator: () => void;
 }
 
@@ -142,14 +142,22 @@ export const EditorView: React.FC<EditorViewProps> = ({
     setActionMessage('Created new 8051 assembly template. Ready to edit.');
   };
 
-  const handleSaveClick = () => {
-    const msg = onSaveProgram();
-    setActionMessage(msg);
+  const handleSaveClick = async () => {
+    try {
+      const msg = await onSaveProgram();
+      setActionMessage(msg);
+    } catch (err) {
+      setActionMessage(err instanceof Error ? err.message : 'Could not save program.');
+    }
   };
 
-  const handleDeleteClick = () => {
-    const msg = onDeleteProgram();
-    setActionMessage(msg);
+  const handleDeleteClick = async () => {
+    try {
+      const msg = await onDeleteProgram();
+      setActionMessage(msg);
+    } catch (err) {
+      setActionMessage(err instanceof Error ? err.message : 'Could not delete program.');
+    }
   };
 
   const hasErrors = assembled.errors.length > 0;

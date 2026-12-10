@@ -1,4 +1,5 @@
 import React from 'react';
+import { User } from 'firebase/auth';
 import { OfflineIndicator } from './OfflineIndicator';
 import { PWAInstallButton } from './PWAInstallButton';
 
@@ -9,6 +10,10 @@ interface ShellProps {
   onNavigate: (route: AppRoute) => void;
   title: string;
   isRunning: boolean;
+  user: User | null;
+  authReady: boolean;
+  onSignIn: () => void;
+  onSignOut: () => void;
   children: React.ReactNode;
 }
 
@@ -24,13 +29,17 @@ export const Shell: React.FC<ShellProps> = ({
   onNavigate,
   title,
   isRunning,
+  user,
+  authReady,
+  onSignIn,
+  onSignOut,
   children,
 }) => {
   return (
     <div className="min-h-screen bg-light-surface text-light-on-surface font-body flex flex-col pb-20 md:pb-8">
       {/* Top App Bar */}
       <header className="h-14 px-4 md:px-6 bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto h-full flex items-center justify-between gap-8">
+        <div className="max-w-6xl mx-auto h-full flex items-center justify-between gap-4 md:gap-8">
           {/* Zone 1: Brand / View Title */}
           <div className="flex items-center gap-2 whitespace-nowrap shrink-0">
             <span className="px-2 py-1 rounded-sm bg-light-primary text-light-on-primary font-mono text-[12px] leading-4 font-medium tabular-nums">
@@ -63,10 +72,39 @@ export const Shell: React.FC<ShellProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: Install App + Crystal Clock Indicator */}
+          {/* Zone 3: Auth + Install App + Crystal Clock */}
           <div className="flex items-center gap-2 shrink-0">
+            {authReady && (
+              user ? (
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  title={`Signed in as ${user.displayName || user.email || 'User'} — Click to sign out`}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high transition-colors font-body text-[12px] font-semibold whitespace-nowrap shrink-0"
+                >
+                  <span className="material-symbols-outlined text-[15px] text-success" aria-hidden="true">
+                    cloud_done
+                  </span>
+                  <span className="hidden sm:inline max-w-[110px] truncate">
+                    {user.displayName?.split(' ')[0] || 'Account'}
+                  </span>
+                  <span className="text-light-on-surface-variant font-normal">Sign out</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onSignIn}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors font-body text-[12px] font-semibold whitespace-nowrap shrink-0"
+                >
+                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                    login
+                  </span>
+                  <span>Sign in</span>
+                </button>
+              )
+            )}
             <PWAInstallButton />
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant shrink-0">
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container border border-light-outline-variant shrink-0">
               <span
                 className={`w-2 h-2 rounded-full bg-success ${isRunning ? 'animate-pulse' : ''}`}
                 aria-hidden="true"

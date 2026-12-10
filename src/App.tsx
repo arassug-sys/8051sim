@@ -1,9 +1,20 @@
+import { User } from 'firebase/auth';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EditorView } from './components/EditorView';
 import { LabsView, SavedProgram } from './components/LabsView';
 import { PeripheralsView } from './components/PeripheralsView';
 import { AppRoute, Shell } from './components/Shell';
 import { SimulatorView } from './components/SimulatorView';
+import {
+  deleteProgramFromFirestore,
+  ensureUserProfile,
+  sanitizeFilename,
+  saveProgramToFirestore,
+  signInWithGoogle,
+  signOutUser,
+  subscribeAuth,
+  subscribeUserPrograms,
+} from './firebase';
 import { AssembleResult, assemble8051 } from './sim/assembler';
 import {
   Cpu8051State,
@@ -24,7 +35,7 @@ const VIEW_TITLES: Record<AppRoute, string> = {
   labs: 'Lab Experiments',
 };
 
-function loadSavedPrograms(): SavedProgram[] {
+function loadLocalPrograms(): SavedProgram[] {
   try {
     const raw = localStorage.getItem(SAVED_STORAGE_KEY);
     if (!raw) return [];
@@ -37,7 +48,6 @@ function loadSavedPrograms(): SavedProgram[] {
 
 function buildBootCpu(assembled: AssembleResult): Cpu8051State {
   const state = createInitialCpuState(assembled.rom, assembled.startAddress);
-  // Friendly initial port showcase values matching 8051 LabSim hardware defaults
   writeSfr(state, SFR_ADDR.P1, 0x55);
   writeSfr(state, SFR_ADDR.P2, 0x7f);
   return state;
@@ -51,7 +61,12 @@ export default function App() {
   const [filename, setFilename] = useState<string>(initialLab.filename);
   const [source, setSource] = useState<string>(initialLab.source);
   const [untitledCounter, setUntitledCounter] = useState<number>(1);
-  const [savedPrograms, setSavedPrograms] = useState<SavedProgram[]>(loadSavedPrograms);
+
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState<boolean>(false);
+  const [localPrograms, setLocalPrograms] = useState<SavedProgram[]>(loadLocalPrograms);
+  const [cloudPrograms, setCloudPrograms] = useState<SavedProgram[]>([]);
+  const [firebaseError, setFirebaseError] = useState<string | null>(null);
 
   const assembled = useMemo(() => assemble8051(source), [source]);
   const [committedRom, setCommittedRom] = useState<AssembleResult>(() =>
@@ -60,14 +75,67 @@ export default function App() {
   const [cpu, setCpu] = useState<Cpu8051State>(() => buildBootCpu(assemble8051(initialLab.source)));
   const [isRunning, setIsRunning] = useState<boolean>(false);
 
-  // Persist saved programs
+  // Subscribe to Firebase Authentication state
+  useEffect(() => {
+    const unsub = subscribeAuth((nextUser) => {
+      setUser(nextUser);
+      setAuthReady(true);
+    });
+    return unsub;
+  }, []);
+
+  // Sync user profile and saved programs from Firestore when signed in
+  const uid = user?.uid ?? null;
+  useEffect(() => {
+    if (!authReady || !uid || !user) {
+      setCloudPrograms([]);
+      return;
+    }
+
+    let cancelled = false;
+    let unsubscribeSnapshot: (() => void) | undefined;
+
+    (async () => {
+      try {
+        await ensureUserProfile(user);
+        if (cancelled) return;
+        unsubscribeSnapshot = subscribeUserPrograms(
+          uid,
+          (items) => {
+            setCloudPrograms(
+              items.map((item) => ({
+                id: item.id,
+                filename: item.filename,
+                source: item.source,
+                updatedAt: item.updatedAt,
+              }))
+            );
+          },
+          (err) => {
+            setFirebaseError(err.message);
+          }
+        );
+      } catch (err) {
+        if (!cancelled) {
+          setFirebaseError(err instanceof Error ? err.message : 'Firebase sync failed.');
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+    };
+  }, [authReady, uid, user]);
+
+  // Persist local fallback programs when signed out
   useEffect(() => {
     try {
-      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedPrograms));
+      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(localPrograms));
     } catch {
       // Ignore storage quota errors
     }
-  }, [savedPrograms]);
+  }, [localPrograms]);
 
   // Continuous execution loop when Run is active
   useEffect(() => {
@@ -88,6 +156,8 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, [isRunning]);
 
+  const savedPrograms = user ? cloudPrograms : localPrograms;
+
   const loadIntoSimulator = useCallback(
     (nextSource: string, nextTitle: string, nextFilename: string, labId: string) => {
       setIsRunning(false);
@@ -101,6 +171,27 @@ export default function App() {
     },
     []
   );
+
+  const handleSignIn = async () => {
+    try {
+      setFirebaseError(null);
+      await signInWithGoogle();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Sign-in cancelled.';
+      if (!msg.includes('popup-closed-by-user')) {
+        setFirebaseError(msg);
+      }
+    }
+  };
+
+  const handleSignOut = async () => {
+    try {
+      setFirebaseError(null);
+      await signOutUser();
+    } catch (err) {
+      setFirebaseError(err instanceof Error ? err.message : 'Sign-out failed.');
+    }
+  };
 
   const handleStep = () => {
     setIsRunning(false);
@@ -176,18 +267,29 @@ END`;
     loadIntoSimulator(template, nextName, nextName, 'custom');
   };
 
-  const handleSaveProgram = (customFilename?: string): string => {
-    const targetName = (customFilename ?? filename).trim() || 'untitled.asm';
+  const handleSaveProgram = async (customFilename?: string): Promise<string> => {
+    const targetName = sanitizeFilename(customFilename ?? filename);
     if (targetName !== filename) {
       setFilename(targetName);
     }
+    setProgramTitle(targetName);
+
+    if (user) {
+      const existing = cloudPrograms.find((p) => p.filename === targetName);
+      await saveProgramToFirestore(user.uid, {
+        programId: existing?.id,
+        filename: targetName,
+        source,
+        labId: activeLabId || 'custom',
+      });
+      return `Saved ${targetName} to Firebase Cloud.`;
+    }
+
     const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    let savedId = '';
-    setSavedPrograms((prev) => {
+    setLocalPrograms((prev) => {
       const existingIdx = prev.findIndex((p) => p.filename === targetName);
-      savedId = existingIdx >= 0 ? prev[existingIdx].id : `prog_${Date.now()}`;
       const entry: SavedProgram = {
-        id: savedId,
+        id: existingIdx >= 0 ? prev[existingIdx].id : `prog_${Date.now()}`,
         filename: targetName,
         source,
         updatedAt: now,
@@ -199,13 +301,20 @@ END`;
       }
       return [entry, ...prev];
     });
-    setProgramTitle(targetName);
-    return `Saved ${targetName} to Lab Projects.`;
+    return `Saved ${targetName} locally (sign in to sync to Firebase).`;
   };
 
-  const handleDeleteProgram = (): string => {
+  const handleDeleteProgram = async (): Promise<string> => {
     const deleted = filename;
-    setSavedPrograms((prev) => prev.filter((p) => p.filename !== deleted && p.id !== activeLabId));
+    if (user) {
+      const existing = cloudPrograms.find((p) => p.filename === deleted || p.id === activeLabId);
+      if (existing) {
+        await deleteProgramFromFirestore(user.uid, existing.id);
+      }
+    } else {
+      setLocalPrograms((prev) => prev.filter((p) => p.filename !== deleted && p.id !== activeLabId));
+    }
+
     const blank = `; Empty workspace
 ORG 0000H
 END`;
@@ -233,8 +342,12 @@ END`;
     setRoute('simulator');
   };
 
-  const handleDeleteSavedProgram = (id: string) => {
-    setSavedPrograms((prev) => prev.filter((p) => p.id !== id));
+  const handleDeleteSavedProgram = async (id: string) => {
+    if (user) {
+      await deleteProgramFromFirestore(user.uid, id);
+    } else {
+      setLocalPrograms((prev) => prev.filter((p) => p.id !== id));
+    }
   };
 
   return (
@@ -243,7 +356,25 @@ END`;
       onNavigate={setRoute}
       title={VIEW_TITLES[route]}
       isRunning={isRunning}
+      user={user}
+      authReady={authReady}
+      onSignIn={handleSignIn}
+      onSignOut={handleSignOut}
     >
+      {firebaseError && (
+        <div className="mb-4 flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-light-error-container text-light-on-error-container text-[12px]">
+          <span>{firebaseError}</span>
+          <button
+            type="button"
+            onClick={() => setFirebaseError(null)}
+            aria-label="Dismiss error"
+            className="font-semibold"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
       {route === 'simulator' && (
         <SimulatorView
           programName={filename}
@@ -287,6 +418,9 @@ END`;
           activeLabId={activeLabId}
           currentFilename={filename}
           savedPrograms={savedPrograms}
+          isSignedIn={!!user}
+          userName={user?.displayName}
+          onSignIn={handleSignIn}
           onLoadLab={handleLoadLab}
           onEditLab={handleEditLab}
           onLoadSavedProgram={handleLoadSavedProgram}
